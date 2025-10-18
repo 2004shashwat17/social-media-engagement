@@ -1,0 +1,59 @@
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    SOCIAL MEDIA ENGAGEMENT PIPELINE                ║
+║                       FAST TESTING MODE (100 rows)                 ║
+╚════════════════════════════════════════════════════════════════════╝
+
+EXECUTION ENVIRONMENT:
+  Mode: FAST TESTING (first 100 rows only)
+  Hardware: CPU-only
+  
+Dataset Information:
+  - Input file: C:\Users\91828\Desktop\python\Cleaned_Social_Media_Dataset_12000rows.xlsx
+  - Total posts loaded: 1000
+  - Unique users: 1000
+  - Date range: 0100-10-18 00:00:00 to 2074-10-18 00:00:00
+
+Features Created (1238 total):
+  - BERT embeddings: 384 dimensions
+  - Node embeddings: 64 dimensions
+  - Graph centralities: 4 metrics
+  - Behavioral features: 7 metrics
+  - Social interaction columns detected:
+    who_liked, comment_text, who_replied, reply_text, who_shared
+
+Model Performance (Test Set - 20 samples):
+  
+  Random Forest (100 trees, CPU-parallelized):
+    - Accuracy:  0.8450
+    - Precision: 0.7317
+    - Recall:    0.6000
+    - F1-Score:  0.6593
+  
+  XGBoost (100 trees, CPU-only):
+    - Accuracy:  0.8650
+    - Precision: 0.7556
+    - Recall:    0.6800
+    - F1-Score:  0.7158
+
+Output Files Generated:
+  - Models: C:\Users\91828\Desktop\python\models
+    ✓ rf_model.joblib
+    ✓ xgb_model.joblib
+  
+  - Outputs: C:\Users\91828\Desktop\python\outputs
+    ✓ predictions_sample.csv
+    ✓ processed_features.parquet
+    ✓ shap_rf_sample.joblib (if SHAP available)
+    ✓ shap_feature_importance.png (if SHAP available)
+    ✓ pipeline_summary.txt
+
+NOTES FOR PRODUCTION:
+  - This was run on FAST TESTING mode (100 rows)
+  - To scale to full 12,000 rows:
+    1. Remove 'nrows=100' parameter in Cell 3
+    2. Increase n_estimators back to 200 in Cell 11
+    3. Expected total time: ~40-50 minutes on CPU, ~15-20 min with GPU
+  
+  - GPU Status: ✗ Not available (using CPU)
+  - Next: Run cells for full production pipeline
